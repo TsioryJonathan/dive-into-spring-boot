@@ -19,21 +19,4 @@ public class WelcomeController {
     public String welcome(@RequestParam(defaultValue = "World") String name) {
         return welcomeService.getWelcomeMessage(name);
     }
-
-    @PostMapping("/students")
-    public ResponseEntity<List<StudentEntity>> addStudents(@RequestBody List<StudentEntity> students) {
-        List<StudentEntity> studs = welcomeService.addStudents(students);
-        return ResponseEntity.ok(studs);
-    }
-
-    @GetMapping("/students")
-    public ResponseEntity<String> getStudents(@RequestHeader("Accept") String accept) {
-        if (accept.trim().equals("text/plain")) {
-            List<String> studsName = welcomeService.getStudents();
-            return ResponseEntity.ok(studsName.toString());
-        } else {
-            return ResponseEntity.badRequest().body("Format non supporté");
-        }
-
-    }
 }
