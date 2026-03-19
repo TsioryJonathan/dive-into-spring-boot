@@ -16,4 +16,9 @@ public class WelcomeService {
         this.students.addAll(students);
         return this.students;
     }
+
+    public List<String> getStudents() {
+        return students.stream().map(StudentEntity::getFirstName).toList();
+    }
+
 }

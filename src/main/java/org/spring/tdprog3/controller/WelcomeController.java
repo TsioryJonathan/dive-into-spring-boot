@@ -5,7 +5,7 @@ import org.spring.tdprog3.service.WelcomeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @RestController
@@ -24,5 +24,16 @@ public class WelcomeController {
     public ResponseEntity<List<StudentEntity>> addStudents(@RequestBody List<StudentEntity> students) {
         List<StudentEntity> studs = welcomeService.addStudents(students);
         return ResponseEntity.ok(studs);
+    }
+
+    @GetMapping("/students")
+    public ResponseEntity<String> getStudents(@RequestHeader("Accept") String accept) {
+        if (accept.trim().equals("text/plain")) {
+            List<String> studsName = welcomeService.getStudents();
+            return ResponseEntity.ok(String.join(",", studsName));
+        } else {
+            return ResponseEntity.badRequest().body("Format non supporté");
+        }
+
     }
 }

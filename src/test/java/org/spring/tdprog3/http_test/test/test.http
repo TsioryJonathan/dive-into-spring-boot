@@ -24,3 +24,7 @@ Content-Type: application/json
     "age": 50
   }
 ]
+
+### GET Students
+GET localhost:8080/students
+Accept: text/plain
