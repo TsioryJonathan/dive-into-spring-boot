@@ -1,9 +1,12 @@
 package org.spring.tdprog3.controller;
 
+import org.spring.tdprog3.entity.StudentEntity;
 import org.spring.tdprog3.service.WelcomeService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class WelcomeController {
@@ -15,5 +18,11 @@ public class WelcomeController {
     @GetMapping("/welcome")
     public String welcome(@RequestParam(defaultValue = "World") String name) {
         return welcomeService.getWelcomeMessage(name);
+    }
+
+    @PostMapping("/students")
+    public ResponseEntity<List<StudentEntity>> addStudents(@RequestBody List<StudentEntity> students) {
+        List<StudentEntity> studs = welcomeService.addStudents(students);
+        return ResponseEntity.ok(studs);
     }
 }
