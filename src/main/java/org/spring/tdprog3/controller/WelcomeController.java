@@ -30,7 +30,7 @@ public class WelcomeController {
     public ResponseEntity<String> getStudents(@RequestHeader("Accept") String accept) {
         if (accept.trim().equals("text/plain")) {
             List<String> studsName = welcomeService.getStudents();
-            return ResponseEntity.ok(String.join(",", studsName));
+            return ResponseEntity.ok(studsName.toString());
         } else {
             return ResponseEntity.badRequest().body("Format non supporté");
         }
