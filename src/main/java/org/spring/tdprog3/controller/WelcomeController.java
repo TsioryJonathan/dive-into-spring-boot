@@ -1,12 +1,9 @@
 package org.spring.tdprog3.controller;
 
-import org.spring.tdprog3.entity.StudentEntity;
 import org.spring.tdprog3.service.WelcomeService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collections;
-import java.util.List;
 
 @RestController
 public class WelcomeController {
@@ -16,24 +13,10 @@ public class WelcomeController {
     }
 
     @GetMapping("/welcome")
-    public String welcome(@RequestParam(defaultValue = "World") String name) {
-        return welcomeService.getWelcomeMessage(name);
-    }
-
-    @PostMapping("/students")
-    public ResponseEntity<List<StudentEntity>> addStudents(@RequestBody List<StudentEntity> students) {
-        List<StudentEntity> studs = welcomeService.addStudents(students);
-        return ResponseEntity.ok(studs);
-    }
-
-    @GetMapping("/students")
-    public ResponseEntity<String> getStudents(@RequestHeader("Accept") String accept) {
-        if (accept.trim().equals("text/plain")) {
-            List<String> studsName = welcomeService.getStudents();
-            return ResponseEntity.ok(studsName.toString());
-        } else {
-            return ResponseEntity.badRequest().body("Format non supporté");
+    public  ResponseEntity<String> welcome(@RequestParam String name) {
+        if(name == null || name.trim().isEmpty() ) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Name is required");
         }
-
+        return ResponseEntity.status(HttpStatus.OK).body(welcomeService.getWelcomeMessage(name));
     }
 }

@@ -6,9 +6,9 @@ public class StudentEntity {
     private String reference;
     private String firstName;
     private String lastName;
-    private Integer age;
+    private int age;
 
-    public StudentEntity(String reference, String firstName, String lastName, Integer age) {
+    public StudentEntity(String reference, String firstName, String lastName, int age) {
         this.reference = reference;
         this.firstName = firstName;
         this.lastName = lastName;
