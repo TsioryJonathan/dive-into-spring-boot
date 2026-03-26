@@ -8,13 +8,14 @@ Content-Type: application/json
   {
     "reference": "STD24031",
     "firstName": "Tsiory",
-    "lastName": "Jonathan",
-    "age": 20
+    "lastName": "Rasoa",
+    "age": 5
   },
   {
     "reference": "STD24032",
     "firstName": "Rakoto",
-    "lastName": "Arisoa"
+    "lastName": "Arisoa",
+    "age": 20
 
   },
   {
@@ -27,4 +28,4 @@ Content-Type: application/json
 
 ### GET Students
 GET localhost:8080/students
-Accept: text/plain
+Accept: application/json
